@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#c44800"><meta name="description" content="BookSenai — gestão de acervo, clientes e empréstimos.">
+<title>BookSenai · Biblioteca</title>
+<link rel="icon" type="image/jpeg" href="/frontend/logo-booksenai.jpg">
+<link rel="stylesheet" href="/frontend/style.css"><script src="/frontend/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<aside class="sidebar">
+<a class="brand" href="#livros" aria-label="BookSenai, livros"><img class="brand-logo" src="/frontend/logo-booksenai.jpg" alt="BookSenai — Sistema de Biblioteca" width="1254" height="1254"></a>
+<div class="nav-label">ESPAÇO DE GESTÃO</div>
+<nav aria-label="Menu principal">
+<a href="#livros" data-view="livros"><span data-icon="book"></span>Livros<span class="nav-dot"></span></a>
+<a href="#clientes" data-view="clientes"><span data-icon="users"></span>Clientes<span class="nav-dot"></span></a>
+<a href="#emprestimos" data-view="emprestimos"><span data-icon="exchange"></span>Empréstimos<span class="nav-dot"></span></a>
+</nav>
+<div class="sidebar-note"><span class="note-line"></span><p>Conhecimento que<br>passa de mão em mão.</p><span>BOOK SENAI · ACERVO VIVO</span></div>
+<div class="operator"><div class="avatar">BL</div><div>Biblioteca<small>Área do funcionário</small></div><span data-icon="shield"></span></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><div class="breadcrumb">Biblioteca <span>/</span> <strong id="breadcrumb">Livros</strong></div><div class="top-right"><span id="today"></span><span class="top-divider"></span><span class="online" id="connection">Conectando…</span></div></header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="page-title">
+<div class="hero-copy"><div class="eyebrow"><span></span> CUIDAR DO ACERVO É CULTIVAR HISTÓRIAS</div><h1 id="page-title">Cada livro, uma<br><em>nova possibilidade.</em></h1><p id="page-description">Organize o acervo e mantenha as próximas leituras ao alcance de todos.</p><button class="button hero-button" id="primary-action"><span data-icon="plus"></span><span id="primary-label">Cadastrar livro</span></button></div>
+<div class="hero-art" aria-hidden="true"><div class="art-circle"></div><div class="book-stack"><div class="spine spine-one"><i>BS</i><span>ENTRE PÁGINAS</span><b>01</b></div><div class="spine spine-two"><i>✳</i><span>HISTÓRIAS QUE FICAM</span><b>02</b></div><div class="spine spine-three"><i>BS</i><span>NOVOS HORIZONTES</span><b>03</b></div><div class="spine spine-four"><i>✦</i><span>O SABER</span><b>04</b></div></div><div class="shelf"></div><div class="art-caption">UM ACERVO. INFINITAS DESCOBERTAS.</div></div>
+</section>
+<section class="stats" aria-label="Resumo da biblioteca">
+<article class="stat"><span class="stat-icon" data-icon="book"></span><div><span>Títulos no acervo</span><strong id="stat-books">—</strong></div><span class="stat-foot">Obras cadastradas</span></article>
+<article class="stat"><span class="stat-icon" data-icon="shelf"></span><div><span>Exemplares disponíveis</span><strong id="stat-stock">—</strong></div><span class="stat-foot">Prontos para a próxima leitura</span></article>
+<article class="stat"><span class="stat-icon" data-icon="exchange"></span><div><span>Empréstimos em aberto</span><strong id="stat-loans">—</strong></div><span class="stat-foot">Aguardando devolução</span></article>
+<article class="stat"><span class="stat-icon" data-icon="users"></span><div><span>Clientes cadastrados</span><strong id="stat-clients">—</strong></div><span class="stat-foot">Nossa comunidade de leitores</span></article>
+</section>
+<div id="load-error" class="banner error" role="alert" hidden></div>
+<section class="collection" aria-labelledby="collection-title">
+<div class="section-heading"><div><div class="eyebrow muted" id="section-eyebrow">EXPLORE A BIBLIOTECA</div><h2 id="collection-title"><span id="section-name">Nosso acervo</span> <span id="count" class="count">—</span></h2></div><button id="refresh" class="button subtle"><span data-icon="refresh"></span>Atualizar</button></div>
+<div class="toolbar"><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar por título, autor ou ISBN" aria-label="Buscar por título, autor ou ISBN" autocomplete="off"><span class="search-hint">BUSCAR</span></label><label class="filter-label"><span class="sr-only">Filtrar registros</span><select id="filter"></select></label></div>
+<div id="records" aria-live="polite" aria-busy="true"><div class="empty"><span class="loader"></span><h3>Carregando a biblioteca</h3><p>Estamos consultando os registros.</p></div></div>
+<div class="table-footer"><span id="results-text">Consultando registros…</span><span id="updated">Dados da biblioteca</span></div>
+</section>
+<footer class="page-footer"><span>BookSenai <span class="footer-dot">·</span> Histórias organizadas, leituras compartilhadas.</span><span>PROJETO DE INTEGRAÇÃO DE COMPETÊNCIAS</span></footer>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-top"><div><span class="eyebrow muted">BOOK SENAI</span><h2 id="modal-title"></h2></div><button type="button" class="icon-button" id="close-modal" aria-label="Fechar janela"><span data-icon="close"></span></button></div><div id="modal-content"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
